@@ -53,3 +53,16 @@ ggplot() +
                                   barheight = 20,
                                   barwidth = 2.5,
                                   frame.colour = "black"))
+
+# Criar modlo digital de evação 3D ----
+
+## Criar modelo digital d elvação 3D ----
+
+las_scg <- scg_alt |>
+  terra::project(y = "EPSG:31985") |>
+  terra::as.data.frame(xy = TRUE, na.rm = TRUE) |>
+  dplyr::rename(z = 3) |>
+  dplyr::mutate(Classification = 2L,
+                ReturnNumber = 1L,
+                NumberOfReturns = 1L) |>
+  lidR::LAS(crs = sf::st_crs(31985))
