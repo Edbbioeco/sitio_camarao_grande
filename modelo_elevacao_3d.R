@@ -31,12 +31,21 @@ ggplot() +
 
 ## Baixar ratser ----
 
-scg_alt <- elevatr::get_aws_terrain(locations = scg,
-                                    z = 14,
-                                    prj = scg |> sf::st_crs(),
-                                    clip = "locations") |>
-  terra::mask(scg) |>
-  terra::crop(scg)
+scg_alt <- purrr::map(
+  c("aws", "gl3", "gl1", "alos", "srtm15plus"),
+  \(fonte){
+
+    elevatr::get_aws_terrain(locations = scg,
+                             z = 14,
+                             prj = scg |> sf::st_crs(),
+                             clip = "locations",
+                             src = fonte) |>
+      terra::mask(scg) |>
+      terra::crop(scg)
+
+    },
+  .progress = TRUE) |>
+  purrr::set_names(c("aws", "gl3", "gl1", "alos", "srtm15plus"))
 
 ## Visualizar raster ----
 
