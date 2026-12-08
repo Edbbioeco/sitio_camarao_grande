@@ -13,3 +13,9 @@ library(tidyterra)
 library(lidR)
 
 library(viridis)
+
+# Shapefile do Sítio Camarão Grande ----
+
+## Importar ----
+
+scg <- sf::st_read("shapefile_sitio.shp")
