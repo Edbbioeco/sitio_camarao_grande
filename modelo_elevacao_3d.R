@@ -45,7 +45,8 @@ scg_alt <- purrr::map(
 
     },
   .progress = TRUE) |>
-  purrr::set_names(c("aws", "gl3", "gl1", "alos", "srtm15plus"))
+  purrr::set_names(c("aws", "gl3", "gl1", "alos", "srtm15plus")) |>
+  terra::rast()
 
 ## Visualizar raster ----
 
