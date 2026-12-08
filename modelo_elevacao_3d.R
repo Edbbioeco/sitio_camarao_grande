@@ -26,3 +26,12 @@ scg
 
 ggplot() +
   geom_sf(data = scg, color = "black")
+
+# Raster de altitude ----
+
+## Baixar ratser ----
+
+scg_alt <- elevatr::get_aws_terrain(locations = scg,
+                                    z = 14,
+                                    prj = scg |> sf::st_crs(),
+                                    clip = "locations")
