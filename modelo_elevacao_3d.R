@@ -34,7 +34,9 @@ ggplot() +
 scg_alt <- elevatr::get_aws_terrain(locations = scg,
                                     z = 14,
                                     prj = scg |> sf::st_crs(),
-                                    clip = "locations")
+                                    clip = "locations") |>
+  terra::mask(scg) |>
+  terra::crop(scg)
 
 ## Visualizar raster ----
 
