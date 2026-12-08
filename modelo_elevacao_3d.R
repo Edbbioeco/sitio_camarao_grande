@@ -66,3 +66,9 @@ las_scg <- scg_alt |>
                 ReturnNumber = 1L,
                 NumberOfReturns = 1L) |>
   lidR::LAS(crs = sf::st_crs(31985))
+
+## Visualizar ----
+
+las_scg |>
+  lidR::plot(color = "Z",
+             pal = viridis::viridis(n = 100))
