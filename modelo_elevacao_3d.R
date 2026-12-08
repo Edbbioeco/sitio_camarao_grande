@@ -35,3 +35,19 @@ scg_alt <- elevatr::get_aws_terrain(locations = scg,
                                     z = 14,
                                     prj = scg |> sf::st_crs(),
                                     clip = "locations")
+
+## Visualizar raster ----
+
+scg_alt
+
+ggplot() +
+  tidyterra::geom_spatraster(data = scg_alt) +
+  tidyterra::scale_fill_hypso_c(palette = "colombia_hypso",
+                                direction = -1,
+                                na.value = "transparent",
+                                guide = guide_colourbar(
+                                  title = "Altitud",
+                                  title.vjust = 0.5,
+                                  barheight = 20,
+                                  barwidth = 2.5,
+                                  frame.colour = "black"))
