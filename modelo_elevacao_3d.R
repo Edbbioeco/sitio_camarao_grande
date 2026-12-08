@@ -31,22 +31,9 @@ ggplot() +
 
 ## Baixar ratser ----
 
-scg_alt <- purrr::map(
-  c("aws", "gl3", "gl1", "alos", "srtm15plus"),
-  \(fonte){
-
-    elevatr::get_aws_terrain(locations = scg,
-                             z = 14,
-                             prj = scg |> sf::st_crs(),
-                             clip = "locations",
-                             src = fonte) |>
-      terra::mask(scg) |>
-      terra::crop(scg)
-
-    },
-  .progress = TRUE) |>
-  purrr::set_names(c("aws", "gl3", "gl1", "alos", "srtm15plus")) |>
-  terra::rast()
+scg_alt <- terra::rast("/vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S09_00_W036_00_DEM/Copernicus_DSM_COG_10_S09_00_W036_00_DEM.tif") |>
+  terra::crop(scg) |>
+  terra::mask(scg)
 
 ## Visualizar raster ----
 
