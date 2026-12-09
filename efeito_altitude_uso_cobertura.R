@@ -121,3 +121,29 @@ purrr::imap(raster_uso,
 
             },
             .progress = TRUE)
+
+## Settar cores e funções ----
+
+### Cores ----
+
+source("https://raw.githubusercontent.com/Edbbioeco/mapbiomas_classes/main/cor_classes_funcao.R")
+
+cores <- purrr::map(raster_uso,
+                    ~vetorizar_cores(classes = .x |>
+                                       terra::expanse(byValue = TRUE) |>
+                                       dplyr::pull(value)),
+                    .progress = TRUE)
+
+cores
+
+purrr::imap(raster_uso,
+            \(raster, ano){
+
+              ggplot() +
+                tidyterra::geom_spatraster(data = raster) +
+                scale_fill_manual(na.translate = FALSE,
+                                  values = cores[[ano]]) +
+                labs(title = ano)
+
+            },
+            .progress = TRUE)
