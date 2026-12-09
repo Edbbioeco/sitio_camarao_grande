@@ -308,3 +308,40 @@ purrr::map(
     },
   .progress = TRUE) |>
   purrr::set_names(1985:2025 |> as.character())
+
+### Valores mínimos, médios e máximos ----
+
+df_valores_trat <- df_valores |>
+  dplyr::summarise(Mínima = Altitude |> min(),
+                   Média = Altitude |> mean(),
+                   Máxima = Altitude |> max(),
+                   .by = c(Ano, Classe)) |>
+  tidyr::pivot_longer(cols = dplyr::where(is.numeric),
+                      names_to = "Tipo",
+                      values_to = "Altitude") |>
+  dplyr::mutate(Ano = Ano |> as.numeric())
+
+df_valores_trat
+
+df_valores_trat |>
+  ggplot(aes(Ano, Altitude, color = Tipo)) +
+  geom_line(linewidth = 1) +
+  scale_color_manual(breaks = c("Mínima",
+                                "Média",
+                                "Máxima"),
+                     values = c("green4",
+                                "black",
+                                "red")) +
+  geom_vline(xintercept = -Inf, linewidth = 1, color = "black") +
+  labs(color = NULL) +
+  facet_wrap(~Classe, scales = "free_x") +
+  theme_classic() +
+  theme(axis.text = element_text(size = 20, color = "black"),
+        axis.title = element_text(size = 20, color = "black"),
+        plot.title = element_text(size = 30, color = "black"),
+        legend.text = element_text(size = 35, color = "black"),
+        legend.position = c(0.8, 0.2),
+        axis.line = element_line(color = "black", linewidth = 1),
+        strip.text = element_text(size = 30, color = "black"),
+        strip.background = element_rect(color = "black", linewidth = 2, fill = "gray"))
+
