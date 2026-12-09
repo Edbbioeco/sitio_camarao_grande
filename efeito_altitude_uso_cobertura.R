@@ -109,3 +109,15 @@ raster_uso <- purrr::map(
   .progress = TRUE)
 
 raster_uso
+
+purrr::imap(raster_uso,
+            \(raster, ano){
+
+              ggplot() +
+                tidyterra::geom_spatraster(data = raster) +
+                scale_fill_viridis_d(option = "turbo",
+                                     na.translate = FALSE) +
+                labs(title = ano)
+
+            },
+            .progress = TRUE)
