@@ -30,3 +30,10 @@ sitio
 
 ggplot() +
   geom_sf(data = sitio, color = "black", linewidth = 1)
+
+# Baixar e recortar rasters de uso e cobertura do solo ----
+
+## Iniciar Google Earth Enginee ----
+
+rgee::ee_Initialize(project = Sys.getenv("gee_id"),
+                    drive = TRUE)
