@@ -94,3 +94,18 @@ purrr::imap(raster_uso,
 
             },
             .progress = TRUE)
+
+## Transformar os dados em categóricos ----
+
+raster_uso <- purrr::map(
+  raster_uso,
+  \(raster){
+
+    raster |>
+      tidyterra::rename(uso = 1) |>
+      tidyterra::mutate(uso = uso |> as.character())
+
+  },
+  .progress = TRUE)
+
+raster_uso
