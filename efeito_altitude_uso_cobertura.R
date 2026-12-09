@@ -202,10 +202,8 @@ ggplot() +
 ## transformar as coordenadas dos pixels em shapefile ----
 
 sf_alt <- scg_alt |>
-  terra::as.data.frame(xy = TRUE, na.rm = TRUE) |>
-  sf::st_as_sf(coords = 1:2,
-               crs = raster_uso[["2025"]] |>
-                 terra::crs()) |>
+  terra::as.points(na.rm = TRUE) |>
+  sf::st_as_sf() |>
   dplyr::rename("Altitude" = 1)
 
 sf_alt
