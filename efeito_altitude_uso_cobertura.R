@@ -172,3 +172,11 @@ purrr::imap(raster_uso,
 
             },
             .progress = TRUE)
+
+# Altitude ----
+
+## Baixar ----
+
+scg_alt <- terra::rast("/vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S09_00_W036_00_DEM/Copernicus_DSM_COG_10_S09_00_W036_00_DEM.tif") |>
+  terra::crop(sitio) |>
+  terra::mask(sitio)
