@@ -225,3 +225,49 @@ ggplot() +
                                   barheight = 20,
                                   barwidth = 2.5,
                                   frame.colour = "black"))
+
+## Transformar as informações dos rasters ----
+
+raster_uso_trat <- purrr::pmap(
+  list(raster_uso,
+       purrr::map(nomes,
+                  \(classes){
+
+                    classes|> names()
+
+                    },
+                  .progress = TRUE),
+       nomes),
+  \(raster, codigo, classe){
+
+    raster |>
+      tidyterra::mutate(
+        dplyr::across(.cols = dplyr::everything(),
+                      .fns = \(tif){
+
+                        factor(tif,
+                               levels = codigo,
+                               labels = classe)
+
+                        }
+                      )
+        )
+
+    },
+  .progress = TRUE)
+
+raster_uso_trat
+
+purrr::imap(raster_uso_trat,
+            \(raster, ano){
+
+              ggplot() +
+                tidyterra::geom_spatraster(data = raster) +
+                scale_fill_manual(na.translate = FALSE,
+                                  values = cores[[ano]] |>
+                                    unname() |>
+                                    purrr::set_names(nomes[[ano]])) +
+                labs(title = ano)
+
+            },
+            .progress = TRUE)
