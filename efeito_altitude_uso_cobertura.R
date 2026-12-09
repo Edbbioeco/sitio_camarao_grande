@@ -271,3 +271,19 @@ purrr::imap(raster_uso_trat,
 
             },
             .progress = TRUE)
+
+## Extrair os valores ----
+
+df_valores <- sf_alt |>
+  dplyr::bind_cols(raster_uso_trat |>
+                     terra::rast() |>
+                     terra::extract(sf_alt)) |>
+  tidyr::drop_na() |>
+  sf::st_drop_geometry() |>
+  tidyr::pivot_longer(cols = dplyr::where(is.factor),
+                      names_to = "Ano",
+                      values_to = "Classe")
+
+df_valores
+
+df_valores |> dplyr::glimpse()
