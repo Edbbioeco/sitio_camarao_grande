@@ -37,3 +37,12 @@ ggplot() +
 
 rgee::ee_Initialize(project = Sys.getenv("gee_id"),
                     drive = TRUE)
+
+## Extrair geometrias ----
+
+geometria <- sitio |>
+  sf::st_as_sf() |>
+  rgee::sf_as_ee() %>%
+  .$geometry()
+
+geometria
