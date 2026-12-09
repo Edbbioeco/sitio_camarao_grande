@@ -42,8 +42,8 @@ rgee::ee_Initialize(project = Sys.getenv("gee_id"),
 
 geometria <- sitio |>
   sf::st_as_sf() |>
-  rgee::sf_as_ee() %>%
-  .$geometry()
+  rgee::sf_as_ee() |>
+  (\(x) x$geometry()$bounds())()
 
 geometria
 
