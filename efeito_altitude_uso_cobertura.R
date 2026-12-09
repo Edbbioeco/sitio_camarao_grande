@@ -196,3 +196,32 @@ ggplot() +
                                   barheight = 20,
                                   barwidth = 2.5,
                                   frame.colour = "black"))
+
+# Efeito da altitude ----
+
+## transformar as coordenadas dos pixels em shapefile ----
+
+sf_alt <- scg_alt |>
+  terra::as.data.frame(xy = TRUE, na.rm = TRUE) |>
+  sf::st_as_sf(coords = 1:2,
+               crs = raster_uso[["2025"]] |>
+                 terra::crs()) |>
+  dplyr::rename("Altitude" = 1)
+
+sf_alt
+
+ggplot() +
+  geom_sf(data = sf_alt, aes(fill = Altitude),
+          shape = 21,
+          color = "black",
+          size = 5,
+          stroke = 1) +
+  tidyterra::scale_fill_hypso_c(palette = "colombia_hypso",
+                                direction = -1,
+                                na.value = "transparent",
+                                guide = guide_colourbar(
+                                  title = "Altitud",
+                                  title.vjust = 0.5,
+                                  barheight = 20,
+                                  barwidth = 2.5,
+                                  frame.colour = "black"))
