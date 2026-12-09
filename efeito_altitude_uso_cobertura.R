@@ -78,3 +78,19 @@ raster_uso <- purrr::map(
   },
   .progress = TRUE) |>
   setNames(1985:2025 |> as.character())
+
+## Visualizar ----
+
+raster_uso
+
+purrr::imap(raster_uso,
+            \(raster, ano){
+
+              ggplot() +
+                tidyterra::geom_spatraster(data = raster) +
+                scale_fill_viridis_c(option = "turbo",
+                                     na.value = "transparent") +
+                labs(title = ano)
+
+            },
+            .progress = TRUE)
