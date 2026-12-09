@@ -180,3 +180,19 @@ purrr::imap(raster_uso,
 scg_alt <- terra::rast("/vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S09_00_W036_00_DEM/Copernicus_DSM_COG_10_S09_00_W036_00_DEM.tif") |>
   terra::crop(sitio) |>
   terra::mask(sitio)
+
+## Visualizar ----
+
+scg_alt
+
+ggplot() +
+  tidyterra::geom_spatraster(data = scg_alt) +
+  tidyterra::scale_fill_hypso_c(palette = "colombia_hypso",
+                                direction = -1,
+                                na.value = "transparent",
+                                guide = guide_colourbar(
+                                  title = "Altitud",
+                                  title.vjust = 0.5,
+                                  barheight = 20,
+                                  barwidth = 2.5,
+                                  frame.colour = "black"))
