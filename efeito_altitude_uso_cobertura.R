@@ -285,3 +285,26 @@ df_valores <- sf_alt |>
 df_valores
 
 df_valores |> dplyr::glimpse()
+
+## Gráficos ----
+
+### Gráfico de disprsão para cada ano ----
+
+purrr::map(
+  1985:2025 |> as.character(),
+  \(ano){
+
+    df_valores |>
+      dplyr::filter(Ano == ano) |>
+      ggplot(aes(Classe, Altitude)) +
+      ggbeeswarm::geom_quasirandom(size = 5) +
+      labs(title = ano) +
+      theme_classic() +
+      theme(axis.text = element_text(size = 20, color = "black"),
+            axis.title = element_text(size = 20, color = "black"),
+            plot.title = element_text(size = 30, color = "black"),
+            axis.line = element_line(color = "black", linewidth = 1))
+
+    },
+  .progress = TRUE) |>
+  purrr::set_names(1985:2025 |> as.character())
