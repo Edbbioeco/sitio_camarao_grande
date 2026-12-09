@@ -147,3 +147,28 @@ purrr::imap(raster_uso,
 
             },
             .progress = TRUE)
+
+### Nomes ----
+
+source("https://raw.githubusercontent.com/Edbbioeco/mapbiomas_classes/main/nome_classe_funcao.R")
+
+nomes <- purrr::map(raster_uso,
+                    ~vetorizar_classes(classes = .x |>
+                                         terra::expanse(byValue = TRUE) |>
+                                         dplyr::pull(value)),
+                    .progress = TRUE)
+
+nomes
+
+purrr::imap(raster_uso,
+            \(raster, ano){
+
+              ggplot() +
+                tidyterra::geom_spatraster(data = raster) +
+                scale_fill_manual(na.translate = FALSE,
+                                  values = cores[[ano]],
+                                  labels = nomes[[ano]]) +
+                labs(title = ano)
+
+            },
+            .progress = TRUE)
